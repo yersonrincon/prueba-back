@@ -13,7 +13,7 @@ const conexion = mysql.createPool({
 
 conexion.executeSqlAsync = async function (sql) {
     const [rows] = await this.query(sql);
-    return { rows }; // devuelve un objeto con 'rows'
+    return { rows }; 
 
 };
 

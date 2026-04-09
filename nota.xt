@@ -1,0 +1,111 @@
+
+
+
+instalar proyecto node.js 
+code --install-extension mariogironm.express-manager
+o Express Manager
+
+node-snippets
+ES7 JavaScript/Node/Mongoose/MongoDB-Mysql snippets
+Nodejs code snippets
+const mysql = require('mysql2/promise');
+
+const conexion = mysql.createPool({
+    host: process.env.HOST,
+    user: process.env.USER,
+    database: process.env.DB_NAME,
+    password: process.env.PASSWORD,
+    waitForConnections: true,
+    connectionLimit: 10,
+    queueLimit: 0
+});
+
+conexion.executeSqlAsync = async function(sql) {
+  const [rows] = await this.query(sql);
+  return { rows }; // devuelve un objeto con 'rows'
+  
+};
+
+controller 
+ const conexion = require("../conexion/conexion");
+ class UsuariosService {
+
+    constructor(){
+      this.conexionSql = conexion;
+    }
+
+
+    async  consultarUsuarios (){
+        let  sql = `select * from users`
+        const resultSet = await this.conexionSql.executeSqlAsync(sql);
+        return resultSet.rows;
+        
+    }
+}
+module.exports = new UsuariosService(); 
+
+
+ROUTES 
+const express = require("express");
+const UsuariosService = require("../controllers/controllers");
+
+
+const routerUsuarios = (app) =>{
+    const router = express.Router();
+    
+    app.use ('/api/respuesta-datos',router)
+
+     router.get('/usuarios',
+        async function (req, res,) {
+            const { body: datos } = req;
+            let usuarios = await UsuariosService.consultarUsuarios({ datos });
+            return res.status(200).json({
+                ok: true,
+                message: 'consulta exitoso',
+                usuarios
+            });
+        });
+
+}
+DENTRO DEL APP routerUsuarios(app);
+
+npm uninstall -g @angular/cli
+npm install -g @angular/cli@17
+instalar plugin angular 17
+instalar plugin angular 18
+GitHub Copilot Chat
+GitHub Copilot modernization
+Material Icon Theme
+Auto Close Tag
+Prettier - Code formatter
+vscode-icons
+colocar dentro de app.configure.js provideHttpClient()
+
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+
+@Injectable({
+    providedIn: 'root'
+})
+export class UsuariosServices {
+    private readonly apiUrl = 'http://localhost:3000/api/respuesta-datos';
+
+    constructor(private http: HttpClient) { }
+
+    getUsuarios(): Observable<any> {
+        return this.http.get<any>(`${this.apiUrl}/usuarios`);
+    }
+    deleteUsuario(id: number): Observable<any> {
+        return this.http.delete<any>(`${this.apiUrl}/eliminar/${id}`);
+    }
+    crearUsuario(datos: any): Observable<any> {
+        console.log('Datos a enviar al backend:', datos);
+        return this.http.post<any>(`${this.apiUrl}/crearUsuario`, datos);
+    }
+    editarUsuario(datos: any): Observable<any> {
+        return this.http.post<any>(`${this.apiUrl}/editarUsuario`, datos);
+    }
+}
+
+ReactiveFormsModule
